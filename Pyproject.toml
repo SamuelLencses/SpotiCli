@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spotify-cli"
+version = "0.1.0"
+description = "Control Spotify from the Linux command line."
+requires-python = ">=3.9"
+dependencies = [
+    "spotipy>=2.23.0",
+    "click>=8.1",
+    "rich>=13.0",
+]
+
+[project.scripts]
+spotify = "spotify_cli.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["spotify_cli*"]
