@@ -17,9 +17,9 @@ cp .env.example .env
 ```
 
 ```
-SPOTIPY_CLIENT_ID=your_client_id
-SPOTIPY_CLIENT_SECRET=your_client_secret
-SPOTIPY_REDIRECT_URI=http://127.0.0.1:8888/callback
+RSPOTIFY_CLIENT_ID=your_client_id
+RSPOTIFY_CLIENT_SECRET=your_client_secret
+RSPOTIFY_REDIRECT_URI=http://127.0.0.1:8888/callback
 ```
 
 ## Running with Docker (recommended)
@@ -30,13 +30,13 @@ Build the image:
 docker compose build
 ```
 
-First run — completes the OAuth login (opens a browser prompt):
+First run — completes the OAuth login:
 
 ```
 docker compose run --service-ports spotify now
 ```
 
-After that, just:
+After that:
 
 ```
 docker compose run spotify <command>
@@ -44,21 +44,19 @@ docker compose run spotify <command>
 
 ## Running without Docker
 
-Requires Python 3.9+.
+Requires Rust (install via [rustup.rs](https://rustup.rs)).
 
 ```
-pip install .
+cargo build --release
 ```
 
-Export your credentials:
+Export your credentials and run:
 
 ```
-export SPOTIPY_CLIENT_ID=...
-export SPOTIPY_CLIENT_SECRET=...
-export SPOTIPY_REDIRECT_URI=http://127.0.0.1:8888/callback
+export RSPOTIFY_CLIENT_ID=...
+export RSPOTIFY_CLIENT_SECRET=...
+./target/release/spotify <command>
 ```
-
-Then use the `spotify` command.
 
 ## Commands
 

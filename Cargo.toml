@@ -1,0 +1,17 @@
+[package]
+name = "spotify-cli"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "spotify"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+colored = "2"
+comfy-table = "7"
+dirs = "5"
+rspotify = { version = "0.13", features = ["client-reqwest", "reqwest-default-tls", "cli"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

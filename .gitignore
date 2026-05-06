@@ -5,5 +5,8 @@ __pycache__/
 build/
 dist/
 
+# Rust
+target/
+
 # Credentials
 .env
